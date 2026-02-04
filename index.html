@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine? 💘</title>
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+      max-width: 400px;
+    }
+
+    h1 {
+      margin-bottom: 25px;
+    }
+
+    button {
+      font-size: 18px;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    #yes {
+      background-color: #ff4d6d;
+      color: white;
+      margin-right: 20px;
+    }
+
+    #no {
+      background-color: #ddd;
+      position: absolute;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1 id="question">HER_NAME, will you be my Valentine? 💖</h1>
+    <button id="yes" onclick="sayYes()">Yes 💕</button>
+    <button id="no">No 🙃</button>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const question = document.getElementById("question");
+
+    const messages = [
+      "Are you sure? 🥺",
+      "Think again 😭",
+      "I’ll cry…",
+      "Okay now that’s just rude 💔",
+      "Last chance 😤",
+      "You know you want to 😏"
+    ];
+
+    let count = 0;
+
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+
+      question.textContent = messages[count % messages.length];
+      count++;
+    });
+
+    function sayYes() {
+      document.body.innerHTML = `
+        <div style="
+          height:100vh;
+          display:flex;
+          flex-direction:column;
+          justify-content:center;
+          align-items:center;
+          color:white;
+          text-align:center;
+          font-family:Arial;
+        ">
+          <h1>YAYYYY 💘🥰</h1>
+          <h2>Best. Valentine. Ever.</h2>
+          <p>I’m so lucky to have you 💕</p>
+        </div>
+      `;
+    }
+  </script>
+
+</body>
+</html>
